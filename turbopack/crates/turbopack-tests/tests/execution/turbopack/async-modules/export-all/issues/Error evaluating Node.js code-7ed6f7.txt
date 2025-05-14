@@ -1,0 +1,12 @@
+error - [transform] [project]/turbopack/crates/turbopack-tests/tests/execution/turbopack/async-modules/export-all/input/index.js  Error evaluating Node.js code
+  TypeError: 'ownKeys' on proxy: trap returned extra keys but proxy target is non-extensible
+      [at <anonymous>]
+      at esm (turbopack:///[turbopack]/shared/runtime-utils.ts:83:10) [WORKSPACE_ROOT/turbopack/crates/turbopack-tests/tests/execution/turbopack/async-modules/export-all/output/[turbopack]_runtime.js:40:12]
+      at esmExportOther (turbopack:///[turbopack]/shared/runtime-utils.ts:153:3) [WORKSPACE_ROOT/turbopack/crates/turbopack-tests/tests/execution/turbopack/async-modules/export-all/output/[turbopack]_runtime.js:92:5]
+      [at module.exports.[project]/turbopack/crates/turbopack-tests/tests/execution/turbopack/async-modules/export-all/input/tla.js [test] (ecmascript) (file://WORKSPACE_ROOT/turbopack/crates/turbopack-tests/tests/execution/turbopack/async-modules/export-all/output/4c35f_tests_execution_turbopack_async-modules_export-all_input_df0db7ea._.js:19:23)]
+      at instantiateModule (turbopack:///[turbopack]/nodejs/runtime.ts:280:19) [WORKSPACE_ROOT/turbopack/crates/turbopack-tests/tests/execution/turbopack/async-modules/export-all/output/[turbopack]_runtime.js:634:23]
+      at getOrInstantiateModuleFromParent (turbopack:///[turbopack]/nodejs/runtime.ts:338:10) [WORKSPACE_ROOT/turbopack/crates/turbopack-tests/tests/execution/turbopack/async-modules/export-all/output/[turbopack]_runtime.js:686:12]
+      at esmImport (turbopack:///[turbopack]/shared/runtime-utils.ts:241:18) [WORKSPACE_ROOT/turbopack/crates/turbopack-tests/tests/execution/turbopack/async-modules/export-all/output/[turbopack]_runtime.js:151:20]
+      [at eval (file://WORKSPACE_ROOT/turbopack/crates/turbopack-tests/tests/execution/turbopack/async-modules/export-all/output/[root-of-the-server]__0e76a386._.js:71:16)]
+      [at async run (file://WORKSPACE_ROOT/turbopack/crates/turbopack-tests/tests/execution/turbopack/async-modules/export-all/output/[root-of-the-server]__0e76a386._.js:53:5)]
+      [at async run (WORKSPACE_ROOT/turbopack/crates/turbopack-tests/tests/execution/turbopack/async-modules/export-all/output/[root-of-the-server]__73d3c871._.js:383:31)]

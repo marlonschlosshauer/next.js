@@ -156,7 +156,7 @@ impl ReferencedAsset {
                             if let EcmascriptExports::EsmExports(exports) =
                                 *asset.get_exports().await?
                             {
-                                let exports = exports.await?;
+                                let exports = exports.expand_exports().await?;
                                 let export = exports.exports.get(export);
                                 match export {
                                     Some(EsmExport::LocalBinding(name, _)) => {
@@ -183,8 +183,21 @@ impl ReferencedAsset {
                                         ))
                                         .await;
                                     }
+                                    None => {
+                                        // Export not found, either there was already an error, or
+                                        // this is some dynamic (CJS) (re)export situation.
+                                        println!(
+                                            "TODO not found{:?} {:?}",
+                                            asset.ident().to_string().await?,
+                                            export
+                                        )
+                                    }
                                     _ => {
-                                        todo!("TODO {:?}", export)
+                                        todo!(
+                                            "TODO {:?} {:?}",
+                                            asset.ident().to_string().await?,
+                                            export
+                                        )
                                     }
                                 }
                             }
