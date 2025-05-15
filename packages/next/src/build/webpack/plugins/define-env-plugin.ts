@@ -39,6 +39,9 @@ interface DefineEnv {
     | string
     | string[]
     | boolean
+    | number
+    | undefined
+    | readonly string[]
     | MiddlewareMatcher[]
     | BloomFilter
     | Partial<NextConfigComplete['images']>
@@ -171,16 +174,16 @@ export function getDefineEnv({
         }),
     'process.env.__NEXT_MANUAL_CLIENT_BASE_PATH':
       config.experimental.manualClientBasePath ?? false,
-    'process.env.__NEXT_CLIENT_ROUTER_DYNAMIC_STALETIME': JSON.stringify(
-      isNaN(Number(config.experimental.staleTimes?.dynamic))
-        ? 0
-        : config.experimental.staleTimes?.dynamic
-    ),
-    'process.env.__NEXT_CLIENT_ROUTER_STATIC_STALETIME': JSON.stringify(
-      isNaN(Number(config.experimental.staleTimes?.static))
-        ? 5 * 60 // 5 minutes
-        : config.experimental.staleTimes?.static
-    ),
+    'process.env.__NEXT_CLIENT_ROUTER_DYNAMIC_STALETIME': isNaN(
+      Number(config.experimental.staleTimes?.dynamic)
+    )
+      ? 0
+      : config.experimental.staleTimes?.dynamic,
+    'process.env.__NEXT_CLIENT_ROUTER_STATIC_STALETIME': isNaN(
+      Number(config.experimental.staleTimes?.static)
+    )
+      ? 5 * 60 // 5 minutes
+      : config.experimental.staleTimes?.static,
     'process.env.__NEXT_CLIENT_ROUTER_FILTER_ENABLED':
       config.experimental.clientRouterFilter ?? true,
     'process.env.__NEXT_CLIENT_ROUTER_S_FILTER':
@@ -249,6 +252,7 @@ export function getDefineEnv({
     'process.env.__NEXT_LINK_NO_TOUCH_START':
       config.experimental.linkNoTouchStart ?? false,
     'process.env.__NEXT_ASSET_PREFIX': config.assetPrefix,
+    'process.env.__NEXT_BASE_PATH': config.basePath,
     'process.env.__NEXT_EXPERIMENTAL_AUTH_INTERRUPTS':
       !!config.experimental.authInterrupts,
     'process.env.__NEXT_TELEMETRY_DISABLED': Boolean(
@@ -269,15 +273,29 @@ export function getDefineEnv({
         }
       : undefined),
 
-    'process.env.__NEXT_MULTI_ZONE_DRAFT_MODE': JSON.stringify(
+    'process.env.__NEXT_MULTI_ZONE_DRAFT_MODE': Boolean(
       config.experimental.multiZoneDraftMode
     ),
-    'process.env.__NEXT_TRUST_HOST_HEADER': JSON.stringify(
+    'process.env.__NEXT_TRUST_HOST_HEADER': Boolean(
       config.experimental.trustHostHeader
     ),
-    'process.env.__NEXT_ALLOWED_REVALIDATE_HEADERS': JSON.stringify(
-      config.experimental.allowedRevalidateHeaderKeys
+    'process.env.__NEXT_ALLOWED_REVALIDATE_HEADERS':
+      config.experimental.allowedRevalidateHeaderKeys || [],
+    'process.env.__NEXT_LARGE_PAGE_DATA_BYTES':
+      config.experimental.largePageDataBytes,
+    'process.env.__NEXT_GENERATE_ETAGS': Boolean(config.generateEtags),
+    'process.env.__NEXT_DISABLE_OPTIMIZED_LOADING': Boolean(
+      config.experimental.disableOptimizedLoading
     ),
+    'process.env.__NEXT_AMP_OPTIMIZER_CONFIG':
+      config.experimental.amp?.optimizer,
+    'process.env.__NEXT_CANONICAL_BASE': config.amp?.canonicalBase,
+    'process.env.__NEXT_POWERED_BY_HEADER': Boolean(config.poweredByHeader),
+    'process.env.__NEXT_CLIENT_TRACE_METADATA': Boolean(
+      config.experimental.clientTraceMetadata
+    ),
+    'process.env.__NEXT_PUBLIC_RUNTIME_CONFIG': config.publicRuntimeConfig,
+
     ...(isNodeServer
       ? {
           'process.env.__NEXT_RELATIVE_DIST_DIR': config.distDir,

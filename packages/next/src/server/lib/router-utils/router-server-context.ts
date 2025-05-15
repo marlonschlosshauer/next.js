@@ -1,3 +1,5 @@
+import type { NextConfig } from '../../config-shared'
+
 export type RevalidateFn = (config: {
   urlPath: string
   revalidateHeaders: { [key: string]: string | string[] }
@@ -14,6 +16,8 @@ export interface RouterServerContext {
   // revalidate function to bypass going through network
   // to invoke revalidate request (uses mocked req/res)
   revalidate?: RevalidateFn
+  // current loaded public runtime config
+  publicRuntimeConfig?: NextConfig['publicRuntimeConfig']
 }
 
 export const RouterServerContextSymbol = Symbol.for(

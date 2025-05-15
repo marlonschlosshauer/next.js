@@ -48,7 +48,7 @@ export async function handler(
     srcPage = srcPage.replace(/\/index$/, '')
   }
 
-  const prepareResult = await routeModule.prepare(req, srcPage)
+  const prepareResult = await routeModule.prepare(req, res, { srcPage })
 
   if (!prepareResult) {
     res.statusCode = 400
