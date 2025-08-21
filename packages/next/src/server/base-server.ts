@@ -573,6 +573,7 @@ export default abstract class Server<
         dynamicOnHover: this.nextConfig.experimental.dynamicOnHover ?? false,
         inlineCss: this.nextConfig.experimental.inlineCss ?? false,
         authInterrupts: !!this.nextConfig.experimental.authInterrupts,
+        skipDerivedTags: this.nextConfig.experimental.skipDerivedTags ?? false,
       },
       onInstrumentationRequestError:
         this.instrumentationOnRequestError.bind(this),

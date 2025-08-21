@@ -77,14 +77,15 @@ export async function getImplicitTags(
     pathname: string
     search?: string
   },
-  fallbackRouteParams: null | FallbackRouteParams
+  fallbackRouteParams: null | FallbackRouteParams,
+  skipDerivedTags: boolean = false
 ): Promise<ImplicitTags> {
   const tags: string[] = []
   const hasFallbackRouteParams =
     fallbackRouteParams && fallbackRouteParams.size > 0
 
   // Add the derived tags from the page.
-  const derivedTags = getDerivedTags(page)
+  const derivedTags = !skipDerivedTags ? getDerivedTags(page) : []
   for (let tag of derivedTags) {
     tag = `${NEXT_CACHE_IMPLICIT_TAG_ID}${tag}`
     tags.push(tag)

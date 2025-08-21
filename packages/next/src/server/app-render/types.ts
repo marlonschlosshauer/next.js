@@ -130,6 +130,7 @@ export interface RenderOptsPartial {
     dynamicOnHover: boolean
     inlineCss: boolean
     authInterrupts: boolean
+    skipDerivedTags?: boolean
   }
   postponed?: string
 

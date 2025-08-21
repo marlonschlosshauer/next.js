@@ -1660,7 +1660,8 @@ async function renderToHTMLOrFlightImpl(
   const implicitTags = await getImplicitTags(
     workStore.page,
     url,
-    fallbackRouteParams
+    fallbackRouteParams,
+    renderOpts.experimental.skipDerivedTags
   )
 
   const ctx: AppRenderContext = {

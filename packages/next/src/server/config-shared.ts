@@ -907,6 +907,11 @@ export interface ExperimentalConfig {
    * Enable accessing root params via the `next/root-params` module.
    */
   rootParams?: boolean
+
+  /*
+   * Skip generation of tags that would relate a nested path to a parent path.
+   */
+  skipDerivedTags?: boolean
 }
 
 export type ExportPathMap = {
@@ -1613,6 +1618,7 @@ export const defaultConfig = Object.freeze({
     devtoolSegmentExplorer: true,
     browserDebugInfoInTerminal: false,
     optimizeRouterScrolling: false,
+    skipDerivedTags: false,
   },
   htmlLimitedBots: undefined,
   bundlePagesRouterDependencies: false,
